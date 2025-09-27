@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>R.LINE S.R.L.S. SRL Semplificata — Elettronica & Elettrodomestici | Casoria (NA)</title>
+  <meta name="description" content="R.LINE S.R.L.S. — all'ingrosso e al dettaglio di elettrodomestici, elettronica, componenti e beni durevoli. Soluzioni B2B e retail a Casoria, Napoli." />
+  <meta name="theme-color" content="#0e1a2b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================================
+       TOKENS & BASE
+       ============================================================= */
+    :root{
+      --bg:#0b1220;          /* blu notte profondo */
+      --bg-soft:#101a34;     /* blu più tenue per pannelli */
+      --card:#0f1b33;        /* pannelli */
+      --muted:#97a3b6;       /* testo attenuato */
+      --text:#eef2f7;        /* testo principale */
+      --acc:#3bd671;         /* accento verde */
+      --acc-2:#4ea1ff;       /* accento blu */
+      --line:#1f2c49;        /* linee divisorie */
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:22px;
+      --radius-sm:14px;
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:linear-gradient(120deg, var(--bg) 0%, #0c1426 60%, #0b1220 100%);
+      color:var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:var(--acc);text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+    /* =============================================================
+       HEADER
+       ============================================================= */
+    header{
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter:saturate(120%) blur(10px);
+      background:linear-gradient(180deg, rgba(10,16,32,.9), rgba(10,16,32,.75));
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+    .brand .logo{width:38px;height:38px;border-radius:12px;background:conic-gradient(from 210deg, var(--acc), var(--acc-2));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .brand .logo svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+    .nav a.btn{padding:10px 16px;border:1px solid var(--line);border-radius:12px}
+    .nav a.btn-primary{background:linear-gradient(135deg, var(--acc) 0%, #36c86a 100%);color:#08130f;border:none;font-weight:700}
+
+    /* =============================================================
+       HERO
+       ============================================================= */
+    .hero{position:relative;overflow:hidden}
+    .hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;min-height:75vh}
+    .eyebrow{color:var(--acc);font-weight:700;letter-spacing:.3em;font-size:.85rem;text-transform:uppercase}
+    h1{font-family:"Plus Jakarta Sans", Inter, sans-serif;font-size:clamp(32px,5vw,54px);line-height:1.1;margin:.3em 0 .4em}
+    .lead{font-size:clamp(16px,1.6vw,19px);color:#d5ddea}
+    .hero-cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:14px 18px;border-radius:16px;font-weight:700;border:1px solid var(--line);transition:.2s transform, .2s box-shadow, .2s opacity;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+    .btn-primary{background:linear-gradient(135deg, var(--acc) 0%, #2acf60 100%);color:#06140e;border:none}
+    .btn-ghost{background:transparent;color:var(--text)}
+
+    /* =============================================================
+       SECTIONS
+       ============================================================= */
+    section{padding:90px 0;border-top:1px solid var(--line)}
+    section.alt{background:radial-gradient(80rem 40rem at 10% -10%, rgba(78,161,255,.08), transparent 50%), radial-gradient(60rem 30rem at 110% 10%, rgba(59,214,113,.07), transparent 40%)}
+    .section-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .section-heading .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg, var(--acc), var(--acc-2));box-shadow:0 0 0 4px rgba(75,200,140,.12)}
+    h2{font-family:"Plus Jakarta Sans", Inter, sans-serif;margin:.2em 0 .6em;font-size:clamp(24px,3vw,36px)}
+    p.big{font-size:1.05rem;color:#dbe3ef}
+
+    /* =============================================================
+       GRIDS & CARDS
+       ============================================================= */
+    .grid{display:grid;gap:22px}
+    .g-2{grid-template-columns:repeat(2,1fr)}
+    .g-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:1000px){.hero .wrap{grid-template-columns:1fr}.g-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:700px){.g-2,.g-3{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg, var(--card), #0c1933);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+    .card h3{margin-top:0}
+    .muted{color:var(--muted)}
+
+    .media{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+    .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent, rgba(0,0,0,.35))}
+
+    .split{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+    @media (max-width:980px){.split{grid-template-columns:1fr}}
+
+    /* =============================================================
+       TIMELINE / PROCESSO
+       ============================================================= */
+    .timeline{display:grid;gap:18px;margin-top:10px}
+    .step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+    .badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(78,161,255,.18), rgba(59,214,113,.18));border:1px solid var(--line)}
+    .badge strong{font-size:1.1rem}
+    .step .body{border-bottom:1px dashed var(--line);padding-bottom:18px}
+
+    /* =============================================================
+       LISTE CON ICONE
+       ============================================================= */
+    .li{display:flex;gap:12px;align-items:flex-start}
+    .li svg{flex:0 0 auto;margin-top:3px}
+
+    /* =============================================================
+       FORM
+       ============================================================= */
+    form{display:grid;gap:16px}
+    label{font-weight:600}
+    input, textarea, select{
+      width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#0a152b;color:var(--text);outline:none;transition:border .2s, box-shadow .2s
+    }
+    input:focus, textarea:focus, select:focus{border-color:#3f89ff;box-shadow:0 0 0 4px rgba(78,161,255,.15)}
+    .grid-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .grid-form .full{grid-column:1 / -1}
+    @media (max-width:800px){.grid-form{grid-template-columns:1fr}}
+
+    .notice{padding:14px 16px;border:1px dashed var(--line);border-radius:14px;background:rgba(24,40,74,.5);color:#ccd6e7}
+
+    /* =============================================================
+       FOOTER
+       ============================================================= */
+    footer{border-top:1px solid var(--line);padding:32px 0 70px;background:linear-gradient(180deg, rgba(8,14,29,.6), rgba(8,14,29,1))}
+    .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+    @media (max-width:900px){.cols{grid-template-columns:1fr}}
+    .mini{font-size:.95rem}
+    .small{font-size:.9rem;color:#b7c2d6}
+
+    /* =============================================================
+       ANIMAZIONI SEMPLICI
+       ============================================================= */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .floaty{animation:floaty 5s ease-in-out infinite}
+
+    /* =============================================================
+       TABELLE (per listini demo)
+       ============================================================= */
+    table{width:100%;border-collapse:separate;border-spacing:0 10px}
+    th, td{padding:14px 16px;text-align:left}
+    thead th{color:#cfe0ff;font-weight:700}
+    tbody tr{background:#0f1b33;border:1px solid var(--line)}
+    tbody tr td:first-child{border-top-left-radius:12px;border-bottom-left-radius:12px}
+    tbody tr td:last-child{border-top-right-radius:12px;border-bottom-right-radius:12px}
+  </style>
+  
+  <!-- =============================================================
+       SEO / STRUCTURED DATA
+       ============================================================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "R.LINE S.R.L.S. SRL Semplificata",
+    "url": "https://example.com/",
+    "email": "info@rlinesemplificata.info",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "VIA NICOLA ROMEO 5",
+      "addressLocality": "Casoria",
+      "postalCode": "80026",
+      "addressRegion": "NA",
+      "addressCountry": "IT"
+    },
+    "sameAs": []
+  }
+  </script>
+</head>
+<body>
+  <!-- ============================= HEADER ============================= -->
+  <header>
+    <div class="wrap nav">
+      <div class="brand" aria-label="R.LINE S.R.L.S. — logo e denominazione">
+        <div class="logo floaty" aria-hidden="true">
+          <!-- Logo: forma astratta R a circuito -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 5h7a4 4 0 1 1 0 8H6V5Z" stroke="#04140e" stroke-width="2.2"/>
+            <circle cx="17" cy="9" r="2" fill="#04140e"/>
+            <path d="M13 13l5 6" stroke="#04140e" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>R.LINE S.R.L.S.</span>
+      </div>
+      <nav class="mini">
+        <a class="btn" href="#chi-siamo">Chi siamo</a>
+        <a class="btn" href="#servizi">Servizi</a>
+        <a class="btn" href="#soluzioni">Soluzioni</a>
+        <a class="btn" href="#processo">Processo</a>
+        <a class="btn" href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#preventivo">Preventivo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================= HERO ============================= -->
+  <section class="hero alt" id="home" aria-label="Sezione principale">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">All'ingrosso • Retail • Componenti</div>
+        <h1>Distribuzione intelligente di elettronica ed elettrodomestici, dal magazzino al punto vendita.</h1>
+        <p class="lead">R.LINE S.R.L.S. SRL Semplificata è il partner italiano che semplifica l'approvvigionamento di <strong>elettrodomestici</strong>, <strong>elettronica di consumo</strong> e <strong>componenti</strong>. Integrando canale all'ingrosso e retail, supply‑chain digitale e assistenza tecnica, mettiamo in scaffale il prodotto giusto al momento giusto.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#servizi">Scopri i servizi</a>
+          <a class="btn btn-ghost" href="#chi-siamo">Perché noi?</a>
+        </div>
+      </div>
+      <div class="media" aria-hidden="true">
+        <img src="https://i.pinimg.com/736x/a8/9f/64/a89f64daa8ef86b5e9de4dc0ec96b217.jpg" alt="Magazzino moderno con scaffalature di elettronica" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= ABOUT ============================= -->
+  <section id="chi-siamo" class="alt" aria-label="Chi è R.LINE">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">La nostra storia</span></div>
+      <h2>R.LINE in breve: elettronica, logistica e prossimità commerciale.</h2>
+      <div class="split">
+        <div>
+          <p class="big">Nata a <strong>Casoria (Napoli)</strong>, R.LINE S.R.L.S. opera nella filiera di <em>Wholesale Trade</em> di <strong>beni durevoli</strong>, unendo competenze di <strong>Merchant Wholesalers</strong> e <strong>Retail Electronics</strong>. Selezioniamo marchi affidabili e componentistica certificata, dalla scheda elettronica all'elettrodomestico finito.</p>
+          <p>Gestiamo lotti misti e pallettizzazioni per GDO, negozi specializzati e installatori. Le nostre integrazioni EDI/CSV riducono errori e tempi di riordino, mentre l'inventario dinamico evita rotture di stock nei periodi di picco.</p>
+          <p>Affianchiamo i partner con un <strong>catalogo modulare</strong> che include nuove uscite e <em>refurbished grade A</em>, garantendo tracciabilità, garanzia e conformità normativa.</p>
+          <p>Per i retailer offriamo <strong>servizi in-store</strong>: planogrammi, demo, bundle e finanziamenti al consumo. Per i system integrator forniamo <strong>kit di componenti</strong> e distinte base ottimizzate.</p>
+          <p>Grazie a una logistica vicina ai porti campani e a spedizionieri locali, consegniamo con lead-time brevi nel Centro-Sud, con estensioni nazionali tramite network consolidato.</p>
+          <p>Il tutto è coordinato da un team che parla il linguaggio di <strong>IT, marketing e procurement</strong>, così da allineare assortimento, margini e rotazioni.</p>
+        </div>
+        <div class="card">
+          <h3>Dati aziendali</h3>
+          <div class="li">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7l9-4 9 4v10l-9 4-9-4V7z" stroke="#4ea1ff" stroke-width="1.5"/></svg>
+            <div>
+              <strong>R.LINE S.R.L.S. SRL Semplificata</strong><br/>
+              VIA NICOLA ROMEO 5, <strong>80026 Casoria (NA)</strong>, Italy
+            </div>
+          </div>
+          <div class="li">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16v12H5.5L4 18V4z" stroke="#3bd671" stroke-width="1.5"/></svg>
+            <div>
+              <strong>Settori</strong>: Elettrodomestici, Elettronica consumer, Componenti elettronici, Beni durevoli, Wholesale & Retail.
+            </div>
+          </div>
+          <div class="li">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 8v10a2 2 0 0 1-2 2H5l-3 3V6a2 2 0 0 1 2-2h8" stroke="#97a3b6" stroke-width="1.5"/></svg>
+            <div>
+              <strong>Email</strong>: <a href="mailto:info@rlinesemplificata.info">info@rlinesemplificata.info</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= SERVIZI ============================= -->
+  <section id="servizi" aria-label="Cosa facciamo">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">Soluzioni su misura</span></div>
+      <h2>Dal componente al punto cassa: i nostri servizi principali.</h2>
+      <div class="grid g-3">
+        <article class="card">
+          <h3>Distribuzione B2B multi-brand</h3>
+          <p>Forniamo <strong>elettrodomestici</strong> e <strong>elettronica</strong> a grossisti, retailer e installatori con assortimenti flessibili e SLAs chiari. Trattiamo piccoli lotti e full truck, in base alla rotazione e alla stagione.</p>
+          <p>Gestiamo <em>pre-order</em> e <em>drop shipment</em>, con etichettatura conforme e DDT digitali. I listini sono indicizzati su costo d'acquisto e margine obiettivo per garantire competitività sostenibile.</p>
+          <p>Su richiesta includiamo servizi di <strong>reverse logistics</strong> e ritiro RAEE per una filiera responsabile.</p>
+        </article>
+        <article class="card">
+          <h3>Retail & Visual Merchandising</h3>
+          <p>Supportiamo punti vendita fisici e online con <strong>planogrammi</strong>, <strong>demo funzionanti</strong> e materiali POP. Ottimizziamo lo spazio espositivo per categorie e fasce prezzo, aumentando il tasso di conversione.</p>
+          <p>Creiamo bundle tematici (es. <em>smart home</em>, <em>cucina compatta</em>, <em>clima</em>) e tracciamo le performance per SKU. Lavoriamo con calendari promo e stagionalità.</p>
+          <p>Integriamo <strong>coupon digitali</strong>, pagamenti rateali e garanzie estese, coordinando promo tra canali.</p>
+        </article>
+        <article class="card">
+          <h3>Componenti & soluzioni per integratori</h3>
+          <p>Mettiamo a catalogo <strong>componenti elettronici</strong> (schede, alimentazioni, connettori, sensori) e ricambi per piccoli/grandi elettrodomestici, con lotti anche minimi.</p>
+          <p>Prepariamo <strong>kit</strong> a distinta base per cantieri e retrofit, inclusi report di compatibilità e codifica EAN. Ogni kit è tracciato per lotto e fornitore.</p>
+          <p>Forniamo <strong>assistenza tecnica</strong> e specifiche, oltre a test funzionali per ridurre RMA e tempi di intervento.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================р======= BLOCCO 4: PERCHÉ NOI (con immagine) ============================= -->
+  <section id="perche-noi" class="alt" aria-label="Perché scegliere R.LINE">
+    <div class="wrap split">
+      <div class="media" aria-hidden="true">
+        <img src="https://www.zonkafeedback.com/hs-fs/hubfs/Copy%20of%20Customer%20Journey%20Map%20by%20Slidego.pptx.png?width=1920&height=1080&name=Copy%20of%20Customer%20Journey%20Map%20by%20Slidego.pptx.png" alt="Banchi vendita elettronica e customer journey" />
+      </div>
+      <div>
+        <div class="section-heading"><span class="dot"></span><span class="muted">Vantaggi concreti</span></div>
+        <h2>Perché scegliere noi: 3 leve che fanno la differenza.</h2>
+        <div class="grid">
+          <div class="li">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 7l-9 10L3 12" stroke="#3bd671" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>
+              <strong>Stock vicino e reattivo</strong>
+              <p class="muted">Magazzini a Casoria e rete di corrieri locali: lead-time ridotto e rifornimenti rapidi nei picchi stagionali.</p>
+            </div>
+          </div>
+          <div class="li">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v6l5 3" stroke="#4ea1ff" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>
+              <strong>Catalogo curato, non infinito</strong>
+              <p class="muted">Selezioniamo SKU che vendono: meno complessità per gli acquisti, più rotazione a scaffale e margini stabili.</p>
+            </div>
+          </div>
+          <div class="li">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16M12 4v16" stroke="#97a3b6" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>
+              <strong>Supporto operativo end‑to‑end</strong>
+              <p class="muted">Dalla pianificazione all'assistenza post‑vendita: listini, promo, bundle, kit e RMA gestiti con una sola interfaccia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= BLOCCO 5: MISSIONE (con immagine) ============================= -->
+  <section id="missione" aria-label="Missione e visione">
+    <div class="wrap split">
+      <div>
+        <div class="section-heading"><span class="dot"></span><span class="muted">La nostra rotta</span></div>
+        <h2>Missione & Visione: tecnologia utile, distribuita con responsabilità.</h2>
+        <p class="big">Vogliamo ridurre l'attrito tra chi produce, chi vende e chi utilizza l'elettronica di tutti i giorni. Per questo investiamo in processi misurabili, integrazioni digitali e relazioni locali, così da portare valore lungo l'intera catena.</p>
+        <div class="timeline">
+          <div class="step">
+            <div class="badge"><strong>01</strong></div>
+            <div class="body">
+              <h3>Accesso consapevole alle tecnologie</h3>
+              <p class="muted">Promuoviamo prodotti affidabili e riparabili, con ricambi disponibili e documentazione chiara.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="badge"><strong>02</strong></div>
+            <div class="body">
+              <h3>Efficienza logistica e minori resi</h3>
+              <p class="muted">Pre‑test, imballi adeguati e tracking proattivo: meno resi, più soddisfazione del cliente finale.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="badge"><strong>03</strong></div>
+            <div class="body">
+              <h3>Economia circolare praticabile</h3>
+              <p class="muted">Refurbished e RAEE gestiti in modo trasparente: recuperiamo valore e riduciamo sprechi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="media" aria-hidden="true">
+        <img src="https://www.hughbaird.ac.uk/user/pages/94.blog/49.5-tips-for-building-a-successful-career-in-logistics/logistics.jpg" alt="Tecnico assembla componenti elettronici" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= SOLUZIONI (foto + descrizioni dettagliate) ============================= -->
+  <section id="soluzioni" class="alt" aria-label="Soluzioni verticali">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">I nostri pacchetti</span></div>
+      <h2>Soluzioni pronte all'uso per categorie chiave.</h2>
+      <div class="grid g-3">
+        <article class="card">
+          <h3>Smart Home Essentials</h3>
+          <p>Kit per corner <em>domotica</em>: hub, sensori, lampadine, prese e <strong>bundle demo</strong>. Manuali rapidi e QR per onboarding clienti.</p>
+          <p>Planogramma 2m lineari, margini calibrati e rotazione trimestrale. Ideale per punti vendita generalisti.</p>
+          <p>Servizio incluso: attivazione promo stagionali e supporto post‑vendita sui resi entro 14 giorni.</p>
+        </article>
+        <article class="card">
+          <h3>Linea Cucina Compatta</h3>
+          <p>Assortimento di <strong>piccoli elettrodomestici</strong> (forni, frullatori, macchina caffè) in tre fasce prezzo. Colori coordinati per display impattante.</p>
+          <p>Cross‑selling con accessori e ricambi. Imballi ottimizzati per spedizioni e‑commerce.</p>
+          <p>Servizio incluso: estensione di garanzia e ricambi a magazzino per ridurre fermo cliente.</p>
+        </article>
+        <article class="card">
+          <h3>HVAC Pro — Componenti</h3>
+          <p>Selezione di <strong>alimentatori, relè, sensori</strong> e cablaggi per installatori HVAC. Forniture programmabili per cantieri.</p>
+          <p>Distinte base pre‑confezionate, test funzionali e certificati di conformità inclusi su richiesta.</p>
+          <p>Servizio incluso: hotline tecnica per compatibilità e sostituzioni rapide.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= PROCESSO (richiesto) ============================= -->
+  <section id="processo" aria-label="Come lavoriamo">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">Metodo chiaro</span></div>
+      <h2>Come collaboriamo: tre fasi, risultati tracciabili.</h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="badge"><strong>1</strong></div>
+          <div class="body">
+            <h3>Analisi assortimento & dati di vendita</h3>
+            <p>Raccogliamo storico vendite, stagionalità e spazi espositivi. Proponiamo una <strong>curation</strong> di SKU con previsioni di rotazione e margini attesi.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="badge"><strong>2</strong></div>
+          <div class="body">
+            <h3>Supply & logistica su misura</h3>
+            <p>Pianifichiamo ordini e consegne (cross‑dock o stock) con <strong>SLAs</strong> e finestre di ricezione. Kit e bundle sono pre‑assemblati per velocizzare il time‑to‑shelf.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="badge"><strong>3</strong></div>
+          <div class="body">
+            <h3>Go‑to‑market & assistenza</h3>
+            <p>Attiviamo <strong>promo</strong> e <strong>visual</strong> coordinati tra canali; monitoriamo vendite e gestiamo RMA/garanzie, con report periodici e ottimizzazione continua.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= LISTINO DEMO (tabella di esempio) ============================= -->
+  <section id="listino" class="alt" aria-label="Esempio di listino">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">Trasparenza</span></div>
+      <h2>Estratto di listino dimostrativo (SKU esempio).</h2>
+      <p class="big">Mostriamo come organizziamo i dati: codici, lead‑time, MOQ e servizi accessori. I prezzi reali vengono forniti su richiesta e possono variare per fascia e volumi.</p>
+      <div class="card">
+        <table aria-label="Tabella listino demo">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Categoria</th>
+              <th>Lead‑time</th>
+              <th>MOQ</th>
+              <th>Servizi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SMH‑KIT01</td>
+              <td>Smart Home</td>
+              <td>3–5 gg</td>
+              <td>1 cartone</td>
+              <td>Bundle demo, QR guide</td>
+            </tr>
+            <tr>
+              <td>PCM‑KITCHEN‑M</td>
+              <td>Piccoli Elettrodomestici</td>
+              <td>5–7 gg</td>
+              <td>2 cartoni</td>
+              <td>Estensione garanzia</td>
+            </tr>
+            <tr>
+              <td>HVAC‑COMP‑PRO</td>
+              <td>Componenti</td>
+              <td>2–4 gg</td>
+              <td>20 pezzi</td>
+              <td>Test funzionali, CoC</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CASE STUDY RAPIDI ============================= -->
+  <section id="casi" aria-label="Casi di successo">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">Evidenze</span></div>
+      <h2>Risultati in numeri: tre esempi concreti.</h2>
+      <div class="grid g-3">
+        <article class="card">
+          <h3>GDO — Corner Smart Home</h3>
+          <p>Set‑up di 4 metri lineari in 12 punti vendita regionali. +23% di conversione media in 60 giorni, resi -18% grazie a guide rapide.</p>
+        </article>
+        <article class="card">
+          <h3>Retail specialistico — Piccoli elettrodomestici</h3>
+          <p>Assortimento 80 SKU con rotazione trimestrale. Margine medio +3,1 p.p. e riduzione stock obsoleto del 27%.</p>
+        </article>
+        <article class="card">
+          <h3>Installatori HVAC — Kit cantiere</h3>
+          <p>Distinte base per 20 siti; tempi di approvvigionamento ridotti del 35% e zero ritardi per mancanza componenti critici.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= PARTNER / MARCHI (placeholder) ============================= -->
+  <section id="partner" class="alt" aria-label="Brand e partner">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">Ecosistema</span></div>
+      <h2>Una rete di marchi selezionati.</h2>
+      <div class="grid g-3">
+        <div class="card"><h3>Brand A</h3><p class="muted">Elettrodomestici fascia media</p></div>
+        <div class="card"><h3>Brand B</h3><p class="muted">Elettronica smart home</p></div>
+        <div class="card"><h3>Brand C</h3><p class="muted">Componenti e ricambi</p></div>
+      </div>
+      <p class="small" style="margin-top:12px">* L'elenco completo dei marchi è disponibile su richiesta e varia in base ai contratti di distribuzione.</p>
+    </div>
+  </section>
+
+  <!-- ============================= FAQ ============================= -->
+  <section id="faq" aria-label="Domande frequenti">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">FAQ</span></div>
+      <h2>Domande frequenti su ordini, resi e tempi.</h2>
+      <div class="grid g-2">
+        <div class="card">
+          <h3>Qual è il vostro MOQ?</h3>
+          <p>Dipende dalla categoria: da 1 cartone a pallet intero. Per componenti, minimi da 10–20 pezzi.</p>
+          <h3>Come gestite i resi?</h3>
+          <p>Tramite procedura <strong>RMA</strong>. Forniamo etichette e tracking; sostituzione o nota di credito secondo condizioni.</p>
+          <h3>Tempi di spedizione?</h3>
+          <p>Tipicamente 24–72h nel Centro–Sud; nazionale in 48–96h a seconda dei volumi.</p>
+        </div>
+        <div class="card">
+          <h3>Offrite installazione o assistenza?</h3>
+          <p>Per retail: demo e configurazioni base. Per integratori: hotline tecnica e test funzionali dei kit.</p>
+          <h3>Possiamo integrare i vostri listini?</h3>
+          <p>Sì: CSV/EDI e aggiornamenti periodici. Supportiamo mapping EAN e SKU proprietari.</p>
+          <h3>Fornite refurbished?</h3>
+          <p>Sì, <em>grade A</em> con garanzia, tracciabilità dei lotti e verifica funzionale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CONTATTI / FORM ============================= -->
+  <section id="preventivo" aria-label="Richiesta preventivo">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">Parliamo del tuo progetto</span></div>
+      <h2>Richiedi un preventivo — rispondiamo entro 1 giorno lavorativo.</h2>
+      <div class="grid g-2">
+        <div class="card">
+          <form action="#" method="post">
+            <div class="grid-form">
+              <div>
+                <label for="nome">Nome e cognome</label>
+                <input id="nome" name="nome" placeholder="Es. Maria Rossi" required />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" placeholder="nome@azienda.it" required />
+              </div>
+              <div>
+                <label for="azienda">Azienda</label>
+                <input id="azienda" name="azienda" placeholder="Ragione sociale / P.IVA" />
+              </div>
+              <div>
+                <label for="telefono">Telefono</label>
+                <input id="telefono" name="telefono" placeholder="+39 ..." />
+              </div>
+              <div class="full">
+                <label for="interesse">Interesse</label>
+                <select id="interesse" name="interesse">
+                  <option value="b2b">Fornitura B2B</option>
+                  <option value="retail">Supporto Retail / Visual</option>
+                  <option value="componenti">Componenti / Kit</option>
+                  <option value="altro">Altro</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="messaggio">Messaggio</label>
+                <textarea id="messaggio" name="messaggio" rows="6" placeholder="Raccontaci le tue esigenze: volumi, scadenze, destinazioni, marchi preferiti…"></textarea>
+              </div>
+            </div>
+            <div class="notice small">
+              <strong>Frasi utili per la richiesta</strong> — «Vorremmo una proposta di assortimento per piccoli elettrodomestici fascia media» · «Ci occorre un kit componenti per 20 installazioni HVAC» · «Cerchiamo bundle demo per area Smart Home».
+            </div>
+            <label class="small" for="privacy">
+              </label>
+            <button class="btn btn-primary" type="submit">Invia richiesta</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Contatti diretti</h3>
+          <p class="muted">Preferisci scriverci o passare di persona? Ecco come trovarci.</p>
+          <div class="li">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s8-5.5 8-12a8 8 0 1 0-16 0c0 6.5 8 12 8 12z" stroke="#4ea1ff" stroke-width="1.6"/></svg>
+            <div>
+              VIA NICOLA ROMEO 5 — <strong>80026 Casoria (NA)</strong>, Italy
+            </div>
+          </div>
+          <div class="li">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 6.5v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11" stroke="#3bd671" stroke-width="1.6"/><path d="M2 7l10 6 10-6" stroke="#3bd671" stroke-width="1.6"/></svg>
+            <div>
+              <a href="mailto:info@rlinesemplificata.info">info@rlinesemplificata.info</a>
+            </div>
+          </div>
+          <div class="li">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5h18M3 12h18M3 19h18" stroke="#97a3b6" stroke-width="1.6"/></svg>
+            <div>
+              Orari: Lun–Ven 9:00–18:00 (su appuntamento per ritiro merce)
+            </div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:20px 0"/>
+          <h3>Note legali & privacy</h3>
+          <p class="small">I dati inviati tramite modulo verranno utilizzati esclusivamente per rispondere alla richiesta. Informativa completa disponibile su richiesta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= SEZIONE CONTATTI FINALE ============================= -->
+  <section id="contatti" class="alt" aria-label="Dove siamo e come contattarci">
+    <div class="wrap">
+      <div class="section-heading"><span class="dot"></span><span class="muted">Restiamo in contatto</span></div>
+      <h2>R.LINE S.R.L.S. — Casoria, Napoli</h2>
+      <div class="grid g-2">
+        <div class="card">
+          <h3>Indirizzo</h3>
+          <p>VIA NICOLA ROMEO 5<br/>80026 Casoria (NA) — Italy</p>
+          <h3 style="margin-top:20px">Email</h3>
+          <p><a href="mailto:info@rlinesemplificata.info">info@rlinesemplificata.info</a></p>
+        </div>
+                </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer role="contentinfo">
+    <div class="wrap cols">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <div class="logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 5h7a4 4 0 1 1 0 8H6V5Z" stroke="#04140e" stroke-width="2.2"/>
+              <circle cx="17" cy="9" r="2" fill="#04140e"/>
+              <path d="M13 13l5 6" stroke="#04140e" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>R.LINE S.R.L.S.</span>
+        </div>
+        <p class="small">Distribuzione e retail di elettronica ed elettrodomestici. Componenti e soluzioni per integratori. Casoria (NA), Italy.</p>
+      </div>
+      <div>
+        <h4 class="mini">Link utili</h4>
+        <ul class="small">
+          <li><a href="#servizi">Servizi</a></li>
+          <li><a href="#soluzioni">Soluzioni</a></li>
+          <li><a href="#processo">Come lavoriamo</a></li>
+          <li><a href="#preventivo">Richiedi preventivo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini">Contatti</h4>
+        <p class="small">VIA NICOLA ROMEO 5 — 80026 Casoria (NA)<br/><a href="mailto:info@rlinesemplificata.info">info@rlinesemplificata.info</a></p>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:24px">
+      <p class="small">© <span id="year"></span> R.LINE S.R.L.S. SRL Semplificata — Tutti i diritti riservati. P.IVA / Dati su richiesta.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Aggiorna automaticamente l'anno nel footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
